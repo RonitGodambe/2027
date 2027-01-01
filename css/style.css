@@ -1,0 +1,84 @@
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("../fonts/cinzel-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #02030a; }
+body { font-family: "Cormorant", Georgia, serif; color: #f6ead0; -webkit-tap-highlight-color: transparent; }
+
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+
+.greeting {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(clamp(18px, 4.5vh, 48px) + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.2vh, 22px);
+  padding: 0 24px; text-align: center; pointer-events: none;
+}
+/* soft shade so the words stay readable over bright fireworks */
+.greeting::before {
+  content: ""; position: absolute; inset: -40px 10% -48px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(2, 3, 10, .72), rgba(2, 3, 10, 0));
+}
+.message {
+  max-width: 36em; font-weight: 500; line-height: 1.4; letter-spacing: .012em; text-wrap: balance;
+  font-size: clamp(16px, min(2.9vh, 4.6vw), 27px);
+  text-shadow: 0 0 18px rgba(0, 0, 0, .95), 0 1px 3px #000;
+}
+.message .word { display: inline-block; will-change: transform, opacity; }
+.signature {
+  font-style: italic; letter-spacing: .04em; color: #ecd08c;
+  font-size: clamp(15px, min(2.5vh, 4.2vw), 22px);
+  text-shadow: 0 0 14px #000, 0 1px 3px #000;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: .3em; white-space: pre-wrap;
+}
+.signature::before, .signature::after {
+  content: ""; align-self: center; width: clamp(20px, 6vw, 72px); height: 1px; margin: 0 .5em;
+  background: linear-gradient(90deg, transparent, #d9ad55);
+}
+.signature::after { transform: scaleX(-1); }
+.signature { display: block; }
+.signature::before, .signature::after { display: inline-block; vertical-align: middle; }
+.signature a {
+  color: #ffe3a1; pointer-events: auto; text-decoration: none; white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 213, 128, .4); transition: color .3s, border-color .3s, text-shadow .3s;
+}
+.signature a:hover, .signature a:focus-visible { color: #fff6dc; border-color: #ffe3a1; text-shadow: 0 0 14px rgba(255, 196, 80, .9); }
+
+.sound {
+  position: absolute; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right));
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(240, 200, 120, .35); background: rgba(5, 7, 18, .45);
+  display: grid; place-items: center; transition: border-color .3s, box-shadow .3s;
+}
+.sound:hover, .sound[aria-pressed="true"] { border-color: #f0c878; box-shadow: 0 0 18px rgba(240, 190, 90, .35); }
+.sound:focus-visible, .signature a:focus-visible { outline: 2px solid #ffe3a1; outline-offset: 3px; }
+.bars { display: flex; align-items: center; gap: 2.5px; height: 16px; }
+.bars i { width: 2px; height: 3px; background: #f3d595; border-radius: 2px; }
+.sound[aria-pressed="true"] .bars i { animation: eq .9s ease-in-out infinite alternate; }
+.sound[aria-pressed="true"] .bars i:nth-child(2) { animation-delay: -.5s; }
+.sound[aria-pressed="true"] .bars i:nth-child(3) { animation-delay: -.2s; }
+.sound[aria-pressed="true"] .bars i:nth-child(4) { animation-delay: -.7s; }
+@keyframes eq { from { height: 3px; } to { height: 16px; } }
+
+.flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 42%, #fff6da, #ffb637 30%, transparent 72%); mix-blend-mode: screen; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fallback { display: none; position: absolute; inset: 12% 0 auto; text-align: center; font-family: "Cinzel", Georgia, serif; font-weight: 700; color: #f1cd7b; }
+.fallback span { display: block; font-size: clamp(22px, 5vw, 60px); letter-spacing: .18em; }
+.fallback strong { display: block; font-size: clamp(90px, 25vw, 300px); line-height: 1.1; text-shadow: 0 0 50px rgba(255, 180, 50, .5); }
+.no-webgl .fallback { display: block; }
+.no-webgl #scene { display: none; }
+.noscript { position: absolute; top: 30%; width: 100%; text-align: center; font-size: 32px; }
+
+/* short landscape phones */
+@media (max-height: 480px) {
+  .greeting { bottom: 10px; gap: 5px; }
+  .message { font-size: 15px; max-width: 44em; }
+  .signature { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound[aria-pressed="true"] .bars i { animation: none; height: 12px; }
+}

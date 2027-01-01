@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year 2027 · With love from Ronit Godambe</title>
+  <meta name="description" content="May 2027 bring you happiness, beautiful surprises, unforgettable memories and countless reasons to smile.">
+  <meta name="theme-color" content="#02030a">
+  <meta property="og:title" content="Happy New Year 2027">
+  <meta property="og:description" content="A celebration for you. Wished with love by Ronit Godambe.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f6c65b' d='M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <h1 class="sr-only">Happy New Year 2027</h1>
+    <div class="fallback" aria-hidden="true"><span>Happy New Year</span><strong>2027</strong></div>
+
+    <div class="greeting" id="greeting">
+      <p class="message" id="message">May 2027 bring you happiness, beautiful surprises, unforgettable memories and countless reasons to smile.</p>
+      <p class="signature" id="signature">Wished with love by <a href="https://ronitgodambe.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Ronit Godambe</a>.</p>
+    </div>
+
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <noscript><p class="noscript">Happy New Year 2027!</p></noscript>
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
